@@ -1,0 +1,93 @@
+import type { QuizStep } from "@/types/quiz";
+
+export const quizSteps: QuizStep[] = [
+  {
+    id: "age",
+    title: "How old are you?",
+    subtitle: "Our assessments are for adults aged 18 and over.",
+    type: "single",
+    options: [
+      { value: "18-24", label: "18–24", emoji: "🌱" },
+      { value: "25-34", label: "25–34", emoji: "⚡" },
+      { value: "35-44", label: "35–44", emoji: "🎯" },
+      { value: "45+", label: "45 or older", emoji: "🌟" },
+    ],
+  },
+  {
+    id: "symptoms",
+    title: "Which of these do you experience regularly?",
+    subtitle: "Select all that apply — be honest with yourself.",
+    type: "multi",
+    options: [
+      { value: "focus", label: "Difficulty staying focused", emoji: "🎯" },
+      { value: "forgetful", label: "Forgetting tasks or appointments", emoji: "💭" },
+      { value: "impulsive", label: "Acting without thinking", emoji: "⚡" },
+      { value: "restless", label: "Feeling restless or fidgety", emoji: "🌀" },
+      { value: "procrastination", label: "Chronic procrastination", emoji: "⏰" },
+      { value: "overwhelmed", label: "Easily overwhelmed by tasks", emoji: "📋" },
+      { value: "emotional", label: "Mood swings or irritability", emoji: "💫" },
+      { value: "sleep", label: "Irregular sleep or poor routines", emoji: "😴" },
+      { value: "hyperfocus", label: "Hyperfocusing on certain things", emoji: "🔍" },
+      { value: "relationships", label: "Struggles in relationships", emoji: "💬" },
+    ],
+  },
+  {
+    id: "duration",
+    title: "How long have you experienced these challenges?",
+    subtitle: "ADHD symptoms are typically present since childhood.",
+    type: "single",
+    options: [
+      { value: "recently", label: "Less than 1 year", emoji: "📅" },
+      { value: "1-5-years", label: "1–5 years", emoji: "📆" },
+      { value: "5-plus-years", label: "More than 5 years", emoji: "📊" },
+      { value: "most-of-my-life", label: "Most of my life", emoji: "🔄" },
+    ],
+  },
+  {
+    id: "previousDiagnosis",
+    title: "Have you ever been assessed for ADHD before?",
+    subtitle: "This helps us understand your journey so far.",
+    type: "single",
+    options: [
+      { value: "no", label: "No — first time exploring this", emoji: "🆕" },
+      { value: "suspected-never-assessed", label: "I've suspected it but never been assessed", emoji: "🤔" },
+      { value: "partial-assessment", label: "Had a partial assessment but no clear outcome", emoji: "📋" },
+      { value: "diagnosed-elsewhere", label: "Previously diagnosed, seeking new care", emoji: "✅" },
+    ],
+  },
+  {
+    id: "state",
+    title: "Which state or territory are you in?",
+    subtitle: "We offer telehealth assessments across all of Australia.",
+    type: "select",
+    options: [
+      { value: "NSW", label: "New South Wales" },
+      { value: "VIC", label: "Victoria" },
+      { value: "QLD", label: "Queensland" },
+      { value: "WA", label: "Western Australia" },
+      { value: "SA", label: "South Australia" },
+      { value: "TAS", label: "Tasmania" },
+      { value: "ACT", label: "Australian Capital Territory" },
+      { value: "NT", label: "Northern Territory" },
+    ],
+  },
+  {
+    id: "impact",
+    title: "How much are these challenges affecting your daily life?",
+    subtitle: "Think about work, relationships, finances, and wellbeing.",
+    type: "single",
+    options: [
+      { value: "mildly-impacting", label: "Mildly — manageable but frustrating", emoji: "😐" },
+      { value: "moderately-impacting", label: "Moderately — affecting my work and relationships", emoji: "😟" },
+      { value: "severely-impacting", label: "Significantly — it's really holding me back", emoji: "😔" },
+    ],
+  },
+  {
+    id: "contact",
+    title: "Where should we send your results?",
+    subtitle: "We'll also send information on your next steps.",
+    type: "input",
+    inputType: "email",
+    inputPlaceholder: "your@email.com",
+  },
+];

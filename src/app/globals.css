@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --sage-50:   #f2f7f4;
+  --sage-100:  #ddeee3;
+  --sage-300:  #8ec5a5;
+  --sage-500:  #3e8c60;
+  --sage-700:  #265a3e;
+  --sage-900:  #1a3b29;
+  --cream-100: #faf7f0;
+  --cream-200: #f5ede0;
+  --cream-300: #eddece;
+  --cta:       #3bcc7a;
+  --cta-hover: #2ab366;
+  --text:      #1a2e23;
+  --text-muted:#4a6654;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-100);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-200); }
+::-webkit-scrollbar-thumb { background: var(--sage-500); border-radius: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--cta);
+  outline-offset: 2px;
+}
+
+/* ── Gradient helpers ── */
+.gradient-sage {
+  background: linear-gradient(135deg, #1a3b29 0%, #2e704c 60%, #3e8c60 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, #1a3b29 0%, #1f4832 40%, #265a3e 70%, #2e704c 100%);
+}
+
+.gradient-cream {
+  background: linear-gradient(135deg, #faf7f0 0%, #f0ebe0 100%);
+}
+
+/* ── Glowing CTA ── */
+.btn-cta-glow {
+  background: var(--cta);
+  color: #0e2118;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow:
+    0 0 20px rgba(59, 204, 122, 0.5),
+    0 0 40px rgba(59, 204, 122, 0.2),
+    0 4px 16px rgba(59, 204, 122, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-cta-glow:hover {
+  background: var(--cta-hover);
+  box-shadow:
+    0 0 35px rgba(59, 204, 122, 0.7),
+    0 0 70px rgba(59, 204, 122, 0.35),
+    0 8px 32px rgba(59, 204, 122, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ── Text gradient ── */
+.text-gradient-sage {
+  background: linear-gradient(135deg, #3bcc7a, #2e704c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass card ── */
+.glass-sage {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ── Section spacing ── */
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
