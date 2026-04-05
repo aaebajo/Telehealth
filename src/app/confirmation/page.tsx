@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import Link from "next/link";
 import { CheckCircle, Mail, Clock, Video, FileText, Calendar, Share2 } from "lucide-react";
 import { SITE_NAME } from "@/lib/constants";
-
-export const metadata: Metadata = {
-  title: "Booking Confirmed — You're All Set",
-  description: "Your ADHD assessment is booked. Here's what happens next.",
-  robots: { index: false },
-};
 
 const nextSteps = [
   { icon: Mail, time: "Within 1 hour", title: "Check your email", desc: "You'll receive a booking confirmation with all the details, a calendar invite, and a link to your secure patient portal." },
@@ -16,15 +13,11 @@ const nextSteps = [
   { icon: Video, time: "At appointment time", title: "Join your video call", desc: "Click the link in your confirmation email. Find a quiet, private space. Have water nearby — it's a thorough session." },
 ];
 
-export default async function ConfirmationPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ name?: string; date?: string; time?: string }>;
-}) {
-  const params = await searchParams;
-  const name = params.name ? decodeURIComponent(params.name) : null;
-  const date = params.date ? decodeURIComponent(params.date) : null;
-  const time = params.time ? decodeURIComponent(params.time) : null;
+function ConfirmationContent() {
+  const searchParams = useSearchParams();
+  const name = searchParams.get("name") ? decodeURIComponent(searchParams.get("name")!) : null;
+  const date = searchParams.get("date") ? decodeURIComponent(searchParams.get("date")!) : null;
+  const time = searchParams.get("time") ? decodeURIComponent(searchParams.get("time")!) : null;
 
   return (
     <div className="bg-cream-100 min-h-screen">
@@ -113,5 +106,20 @@ export default async function ConfirmationPage({
         </div>
       </section>
     </div>
+  );
+}
+
+export default function ConfirmationPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-cream-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-sage-200 border-t-sage-600 rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-sage-500">Loading your confirmation...</p>
+        </div>
+      </div>
+    }>
+      <ConfirmationContent />
+    </Suspense>
   );
 }
